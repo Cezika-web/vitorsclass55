@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Resumo Pós-Aula — Vitor — CZK English</title>
+<style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    /* Vocabulary boxes */
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* Transcrição / gravação buttons */
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    /* Homework box */
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    /* ===== TALK TIME – TABELA RETANGULAR ===== */
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff; /* azul clarinho */
+    }
+
+    .row-student{
+      background:#e8f7ef; /* verde clarinho */
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+<article class="card" role="main">
+<header>
+<div>
+<div style="display:flex;gap:10px;align-items:center;">
+<span class="badge">PÓS-AULA</span>
+<h1>Third Person, Future Plans &amp; Black Friday</h1>
+</div>
+<div class="meta" style="margin-top:8px;"><strong>Professor:</strong> César  •  <strong>Aluno:</strong> Vitor  •  <strong>Data:</strong> 05/05/2026</div>
+</div>
+<div class="actions">
+<a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+</div>
+</header>
+<main>
+<section class="panel">
+<p style="margin:0;font-weight:600;color:#08325a;">Resumo da aula presencial sobre terceira pessoa do singular, futuro com be going to / will e vocabulário de compras em contexto de Black Friday.</p>
+</section>
+<section>
+<h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+<div class="outline-card">
+<p style="margin:0 0 8px 0;">
+A aula começou com uma revisão importante da <strong>third person singular</strong> no presente simples. Relembramos que, na maioria dos verbos, usamos apenas <strong>-s</strong> com <em>he / she / it</em>, mas quando o verbo termina em <strong>CH, SH, X, S ou SS</strong>, normalmente adicionamos <strong>-es</strong>. Foram usados exemplos como <em>fixes</em>, <em>washes</em>, <em>guesses</em> e <em>kisses</em>.
+</p>
+<p style="margin:0 0 8px 0;">
+Depois, revisamos o futuro com <strong>be going to</strong> e <strong>will</strong>. O ponto principal foi entender que <em>be going to</em> normalmente precisa de um verbo principal depois, mas quando o verbo principal seria <em>go</em>, é comum evitar a repetição e usar apenas <em>I'm going to the mall</em>, por exemplo. Também foi reforçado que <strong>gonna</strong> é a forma reduzida de <em>going to</em>, e precisa aparecer dentro da estrutura correta.
+</p>
+<p style="margin:0 0 8px 0;">
+Também comparamos <strong>be going to</strong> com <strong>will</strong>. No caso de <em>will</em>, o verbo principal precisa aparecer: <em>I will go</em>, <em>he will buy</em>, <em>we will stay</em>. Ou seja, não usamos <em>will</em> sozinho quando queremos falar da ação futura.
+</p>
+<p style="margin:0;">
+Na parte final, trabalhamos com uma atividade do livro sobre <strong>Black Friday</strong>, planejamento de compras e descontos. O aluno revisou perguntas como <em>When are we going to go?</em>, vocabulário de anúncios e expressões como <em>hundreds of discounts</em>, <em>shopping vouchers</em>, <em>from $199</em> e <em>special opening hours</em>.
+</p>
+</div>
+</section>
+<section>
+<h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+<div class="vocab-grid">
+<div class="vocab">
+<h3>Gonna</h3>
+<p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+<em>(pt) forma reduzida de “going to”</em><br/>
+<small>I'm gonna buy a TV.</small>
+</p>
+</div>
+<div class="vocab green">
+<h3>Hundreds of discounts</h3>
+<p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+<em>(pt) centenas de descontos</em><br/>
+<small>There are hundreds of discounts in store.</small>
+</p>
+</div>
+</div>
+</section>
+<!-- NOVOS TÓPICOS: VOCABULÁRIO DA AULA, FRASES MODELO, CORREÇÕES -->
+<section>
+<h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+<div class="outline-card">
+<h3 style="margin-top:0;">Gramática e estruturas</h3>
+<ul>
+<li><strong>third person singular</strong> – terceira pessoa do singular</li>
+<li><strong>most verbs</strong> – a maioria dos verbos</li>
+<li><strong>-s</strong> – terminação comum na terceira pessoa</li>
+<li><strong>-es</strong> – terminação usada após CH, SH, X, S e SS</li>
+<li><strong>be going to</strong> – estrutura para planos futuros</li>
+<li><strong>gonna</strong> – forma reduzida de <em>going to</em></li>
+<li><strong>will</strong> – auxiliar para futuro</li>
+<li><strong>will go</strong> – vai / irá</li>
+<li><strong>I'm going to go</strong> – eu vou ir</li>
+<li><strong>I'm going to the mall</strong> – eu vou ao shopping</li>
+</ul>
+<h3>Verbos revisados</h3>
+<ul>
+<li><strong>fix → fixes</strong> – consertar</li>
+<li><strong>wash → washes</strong> – lavar</li>
+<li><strong>guess → guesses</strong> – adivinhar / chutar</li>
+<li><strong>kiss → kisses</strong> – beijar</li>
+<li><strong>come → comes</strong> – vir / vem</li>
+<li><strong>buy</strong> – comprar</li>
+<li><strong>stay</strong> – ficar / permanecer</li>
+<li><strong>spend</strong> – gastar</li>
+</ul>
+<h3>Vocabulário de Black Friday e compras</h3>
+<ul>
+<li><strong>Black Friday</strong> – evento de grandes descontos</li>
+<li><strong>discount</strong> – desconto</li>
+<li><strong>hundreds of discounts</strong> – centenas de descontos</li>
+<li><strong>shopping vouchers</strong> – cupons / vales de compra</li>
+<li><strong>customers</strong> – clientes</li>
+<li><strong>sale</strong> – promoção / liquidação</li>
+<li><strong>special opening hours</strong> – horário especial de funcionamento</li>
+<li><strong>from $199</strong> – a partir de 199 dólares</li>
+<li><strong>flat-screen TV</strong> – TV de tela plana</li>
+<li><strong>in store</strong> – na loja física</li>
+</ul>
+</div>
+</section>
+<section>
+<h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+<div class="outline-card">
+<ul>
+<li>He fixes the computer.</li>
+<li>She washes the car.</li>
+<li>He guesses the answer.</li>
+<li>She kisses her baby.</li>
+<li>I'm going to the mall.</li>
+<li>I'm going to buy a flat-screen TV.</li>
+<li>I'm gonna buy a TV.</li>
+<li>I will go to the store.</li>
+<li>When are we going to go?</li>
+<li>We're going to go shopping on Friday morning.</li>
+<li>There are hundreds of discounts in store.</li>
+</ul>
+</div>
+</section>
+<!-- ✅ NOVA SEÇÃO FIXA: CORREÇÕES IMPORTANTES -->
+<section>
+<h2 style="margin-bottom:8px;">Correções importantes</h2>
+<div class="outline-card">
+<ul>
+<li><strong>❌ He fix → ✅ He fixes</strong><br/>
+  Quando o verbo termina em <strong>X</strong>, adicionamos <strong>-es</strong> na terceira pessoa do singular.</li>
+<li><strong>❌ She wash → ✅ She washes</strong><br/>
+  Verbos terminados em <strong>SH</strong> também recebem <strong>-es</strong>.</li>
+<li><strong>❌ He guess → ✅ He guesses</strong><br/>
+  Verbos terminados em <strong>SS</strong> recebem <strong>-es</strong>.</li>
+<li><strong>❌ I go to sell my house → ✅ I'm going to sell my house</strong><br/>
+  Para falar de plano futuro com <strong>be going to</strong>, precisamos da estrutura completa: sujeito + verbo be + going to + verbo principal.</li>
+<li><strong>⚠️ I'm going to go home / I'm going home</strong><br/>
+  Quando o verbo principal é <strong>go</strong>, é comum evitar a repetição e usar apenas <em>I'm going home</em> ou <em>I'm going to the store</em>.</li>
+<li><strong>❌ I will to go → ✅ I will go</strong><br/>
+  Depois de <strong>will</strong>, usamos o verbo principal na forma base, sem <em>to</em>.</li>
+<li><strong>❌ I will home → ✅ I will go home</strong><br/>
+  Com <strong>will</strong>, o verbo principal precisa aparecer. Diferente de <em>going to</em>, não dá para deixar a ação implícita.</li>
+<li><strong>gonna</strong><br/>
+<em>Gonna</em> é a forma reduzida de <em>going to</em>. Ela não substitui toda a estrutura sozinha: precisa estar conectada ao verbo <strong>be</strong> e ao verbo principal.</li>
+</ul>
+</div>
+</section>
+<!-- ✅ FIM DA NOVA SEÇÃO -->
+<section>
+<h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+<div class="media-row">
+<!-- Transcrição sem link (apenas botão) -->
+<a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+<!-- Vídeo da aula com o link que você mandou -->
+<a class="media-btn" href="#" rel="" role="button" style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;" target="">🎥 Aula presencial, sem gravação</a>
+</div>
+</section>
+<!-- ===== TABELA DE DISTRIBUIÇÃO DE FALA ===== -->
+<section aria-label="Distribuição de fala" class="speaking">
+<h2>Tempo de Fala (Talk Time)</h2>
+<table class="talk-table">
+<thead>
+<tr>
+<th>Quem falou</th>
+<th>Porcentagem</th>
+<th>Duração aproximada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-teacher">
+<td><span class="talk-label">César (Professor)</span></td>
+<td><span class="talk-percent">60%</span></td>
+<td class="talk-time">~36 minutos</td>
+</tr>
+<tr class="row-student">
+<td><span class="talk-label">Vitor</span></td>
+<td><span class="talk-percent">40%</span></td>
+<td class="talk-time">~24 minutos</td>
+</tr>
+</tbody>
+</table>
+</section>
+<!-- ===== FIM TABELA ===== -->
+<section>
+<h2 style="margin-bottom:8px;">Homework</h2>
+<div class="homework">
+<p style="margin:0;">
+📌 <strong>Lição de casa:</strong> LEMBRAR de LER O POS AULA DE 2 A 3X NA SEMANA
+</p>
+</div>
+<div style="margin-top:14px;">
+<a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+</div>
+</section>
+</main>
+<footer>
+<p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+</footer>
+</article>
+</div>
+</body>
+</html>
